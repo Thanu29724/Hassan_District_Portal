@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hassan District Information Portal - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="logo">
+                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Hassan District Logo">
+                HASSAN DISTRICT
+            </a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}" class="active">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('taluks') }}">Taluks</a></li>
+                <li><a href="{{ url_for('tourist') }}">Tourism</a></li>
+                <li><a href="{{ url_for('transport') }}">Transport</a></li>
+                <li><a href="{{ url_for('culture') }}">Culture</a></li>
+                <li><a href="{{ url_for('register') }}">Registration</a></li>
+                <li><a href="{{ url_for('map_page') }}">Map</a></li>
+                <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="slider-container">
+        <div class="slider-track">
+            <!-- Slides omitted for brevity, they remain same -->
+            <div class="slide">
+                <img src="{{ url_for('static', filename='images/belur_temple.jpg') }}" alt="Belur Temple Architecture">
+                <div class="slide-content">
+                    <h2>Heritage of Hoysalas</h2>
+                    <p>Explore the architectural marvels of Belur and Halebidu.</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="{{ url_for('static', filename='images/shravanabelagola.jpg') }}"
+                    alt="Shravanabelagola Statue">
+                <div class="slide-content">
+                    <h2>Sacred Shravanabelagola</h2>
+                    <p>Behold the magnificence of Lord Bahubali's monolith.</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="{{ url_for('static', filename='images/bisle_ghat.jpg') }}" alt="Bisle Ghat Nature">
+                <div class="slide-content">
+                    <h2>Western Ghats Beauty</h2>
+                    <p>Nature's bounty at Bisle Ghat and Western Karnataka.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Search Overlay -->
+        <div class="hero-search-overlay">
+            <h1>Discover Hassan</h1>
+            <div class="hero-search-box">
+                <input type="text" id="globalSearchInput" placeholder="Search for places, buses, or services...">
+                <button onclick="performGlobalSearch()">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="section-title">
+                <h1>Welcome to Hassan</h1>
+                <div class="underline"></div>
+            </div>
+            <p style="text-align: center; font-size: 1.2rem; color: #666; max-width: 800px; margin: 0 auto;">
+                Known as the "Architecture Capital of Karnataka", Hassan is a district where history, nature, and
+                spirituality converge. From the intricate stone carvings of the 12th century to the misty peaks of
+                Sakaleshpura, every corner tells a story.
+            </p>
+
+            <!-- Quick Navigation -->
+            <div class="quick-nav-grid">
+                <a href="{{ url_for('transport') }}" class="quick-nav-item">
+                    <span style="font-size: 2rem;">🚌</span>
+                    <span>Find Bus</span>
+                </a>
+                <a href="{{ url_for('taluks') }}" class="quick-nav-item">
+                    <span style="font-size: 2rem;">🏛️</span>
+                    <span>Explore Taluks</span>
+                </a>
+                <a href="{{ url_for('register') }}" class="quick-nav-item">
+                    <span style="font-size: 2rem;">📝</span>
+                    <span>Register</span>
+                </a>
+                <a href="{{ url_for('map_page') }}" class="quick-nav-item">
+                    <span style="font-size: 2rem;">🗺️</span>
+                    <span>View Map</span>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-title">
+                <h1>Featured Attractions</h1>
+                <div class="underline"></div>
+            </div>
+            <div id="features-container" class="card-grid">
+                <!-- Content loaded dynamically -->
+                <div class="loader-container" style="display:flex; width:100%; justify-content:center;">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Preview -->
+        <section>
+            <div class="section-title">
+                <h1>Explore the District</h1>
+                <div class="underline"></div>
+            </div>
+            <div
+                style="border-radius: 20px; overflow: hidden; height: 400px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); position: relative;">
+                <iframe title="Hassan District Map Preview"
+                    src="https://maps.google.com/maps?q=Hassan+District+Karnataka&t=&z=9&ie=UTF8&iwloc=&output=embed"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+                <a href="{{ url_for('map_page') }}" class="map-overlay-btn">Open Full Map</a>
+            </div>
+        </section>
+
+        <!-- Quick Feedback -->
+        <section class="feedback-section">
+            <div class="section-title">
+                <h1>We Value Your Feedback</h1>
+                <p>Help us improve the digital services for Hassan.</p>
+                <div class="underline"></div>
+            </div>
+            <form id="feedbackForm" class="feedback-form-container">
+                <div class="form-group">
+                    <textarea id="feedbackText" rows="3" placeholder="Share your suggestions or report issues..."
+                        required></textarea>
+                </div>
+                <button type="submit" class="btn">Submit Feedback</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Hassan District Information Portal. Karnataka Government Initiative.</p>
+        <p>Managed by Thanush M N, Hassan.</p>
+    </footer>
+
+</body>
+
+</html>

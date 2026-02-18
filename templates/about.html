@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Hassan - District Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="logo">HASSAN DISTRICT</a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}" class="active">About</a></li>
+                <li><a href="{{ url_for('taluks') }}">Taluks</a></li>
+                <li><a href="{{ url_for('tourist') }}">Tourism</a></li>
+                <li><a href="{{ url_for('transport') }}">Transport</a></li>
+                <li><a href="{{ url_for('culture') }}">Culture</a></li>
+                <li><a href="{{ url_for('register') }}">Registration</a></li>
+                <li><a href="{{ url_for('map_page') }}">Map</a></li>
+                <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section>
+            <div class="section-title">
+                <h1>History & Overview</h1>
+                <div class="underline"></div>
+            </div>
+
+            <img src="{{ url_for('static', filename='images/about.jpg') }}" alt="Hassan History"
+                style="width:100%; height:400px; object-fit:cover; border-radius:15px; margin-bottom:2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+
+
+            <article>
+                <p>
+                    <b>Hassan District</b> is located in the southwestern part of Karnataka, India. The district
+                    headquarters is Hassan city, named after the presiding deity <i>Hassanamba</i>. The history of this
+                    region is intimately tied to the **Hoysala Empire**, which ruled from the 11th to the 14th
+                    centuries.
+                </p>
+                <br>
+                <p>
+                    During the Hoysala reign, the district became a hub of art and architecture. The kings commissioned
+                    hundreds of temples, most notably the **Chennakesava Temple at Belur** and the **Hoysaleswara Temple
+                    at Halebidu**, which are world-renowned for their intricate soapstone carvings and star-shaped
+                    architectural layouts.
+                </p>
+            </article>
+        </section>
+
+        <section>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Geography</h3>
+                    <p>The district spans across the Western Ghats (Malnad) and the plains (Maidan). Hemavathi river is
+                        the primary lifeline of the agricultural economy.</p>
+                </div>
+                <div class="card">
+                    <h3>Economy</h3>
+                    <p>Famous for high-quality **Coffee**, Cardamom, and Pepper. It is one of the leading producers of
+                        potato and coconut in the state.</p>
+                </div>
+                <div class="card">
+                    <h3>Demographics</h3>
+                    <p>A diverse population that predominantly speaks Kannada. Known for its peaceful coexistence of
+                        various cultures and traditions.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Hassan District Information Portal.</p>
+    </footer>
+
+</body>
+
+</html>

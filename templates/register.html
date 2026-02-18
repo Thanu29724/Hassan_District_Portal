@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Registration - Hassan Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="logo">HASSAN DISTRICT</a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('taluks') }}">Taluks</a></li>
+                <li><a href="{{ url_for('tourist') }}">Tourism</a></li>
+                <li><a href="{{ url_for('transport') }}">Transport</a></li>
+                <li><a href="{{ url_for('culture') }}">Culture</a></li>
+                <li><a href="{{ url_for('register') }}" class="active">Registration</a></li>
+                <li><a href="{{ url_for('map_page') }}">Map</a></li>
+                <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section>
+            <div class="section-title">
+                <h1>Service Registration</h1>
+                <p>Register as a citizen to access digital services and notifications.</p>
+                <div class="underline"></div>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}"
+                style="padding: 10px; margin-bottom: 15px; border-radius: 5px; text-align: center;
+                            {% if category == 'success' %} background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;
+                            {% else %} background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; {% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form id="registrationForm" method="POST" action="{{ url_for('register') }}">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" rows="2" placeholder="Your residential address"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="taluk">Select Taluk</label>
+                    <select id="taluk" name="taluk">
+                        <option value="hassan">Hassan</option>
+                        <option value="belur">Belur</option>
+                        <option value="sakaleshpura">Sakaleshpura</option>
+                        <option value="channarayapatna">Channarayapatna</option>
+                        <option value="holenarasipura">Holenarasipura</option>
+                        <option value="arkalgud">Arakalagudu</option>
+                        <option value="alur">Alur</option>
+                        <option value="arsikere">Arasikere</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="remarks">Additional Information</label>
+                    <textarea id="remarks" name="remarks" rows="4"
+                        placeholder="Any specific requirements..."></textarea>
+                </div>
+
+                <div style="text-align: center;">
+                    <button type="submit" class="btn">Submit Application</button>
+                    <button type="reset" class="btn" style="background: #95a5a6; margin-left: 10px;">Clear Form</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Hassan District Information Portal.</p>
+    </footer>
+
+</body>
+
+</html>

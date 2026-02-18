@@ -5,25 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Frequently Asked Questions - Hassan Portal</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </head>
 
 <body>
 
     <nav>
         <div class="nav-container">
-            <a href="index.html" class="logo">HASSAN DISTRICT</a>
+            <a href="{{ url_for('index') }}" class="logo">HASSAN DISTRICT</a>
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="taluks.html">Taluks</a></li>
-                <li><a href="tourist.html">Tourism</a></li>
-                <li><a href="transport.html">Transport</a></li>
-                <li><a href="culture.html">Culture</a></li>
-                <li><a href="register.html">Registration</a></li>
-                <li><a href="map.html">Map</a></li>
-                <li><a href="faq.html" class="active">FAQ</a></li>
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('taluks') }}">Taluks</a></li>
+                <li><a href="{{ url_for('tourist') }}">Tourism</a></li>
+                <li><a href="{{ url_for('transport') }}">Transport</a></li>
+                <li><a href="{{ url_for('culture') }}">Culture</a></li>
+                <li><a href="{{ url_for('register') }}">Registration</a></li>
+                <li><a href="{{ url_for('map_page') }}">Map</a></li>
+                <li><a href="{{ url_for('faq') }}" class="active">FAQ</a></li>
             </ul>
         </div>
     </nav>
@@ -85,7 +85,7 @@
     </main>
 
     <footer>
-        <p>&copy; 2024 Hassan District Information Portal.</p>
+        <p>&copy; 2026 Hassan District Information Portal.</p>
     </footer>
 
 </body>

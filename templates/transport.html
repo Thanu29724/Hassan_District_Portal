@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport - Hassan District Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="logo">HASSAN DISTRICT</a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('taluks') }}">Taluks</a></li>
+                <li><a href="{{ url_for('tourist') }}">Tourism</a></li>
+                <li><a href="{{ url_for('transport') }}" class="active">Transport</a></li>
+                <li><a href="{{ url_for('culture') }}">Culture</a></li>
+                <li><a href="{{ url_for('register') }}">Registration</a></li>
+                <li><a href="{{ url_for('map_page') }}">Map</a></li>
+                <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section>
+            <div class="section-title">
+                <h1>Transport & Connectivity</h1>
+                <p>Hassan is well-connected by road and rail, acting as a transit hub for Karnataka.</p>
+                <div class="underline"></div>
+            </div>
+
+            <img src="{{ url_for('static', filename='images/transport.jpg') }}" alt="Hassan Transport"
+                style="width:100%; height:300px; object-fit:cover; border-radius:15px; margin-bottom:2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+
+
+            <h3>KSRTC Bus Services</h3>
+            <div id="bus-container"></div>
+
+            <br><br>
+
+            <h3>Railway Schedule (Broad Gauge)</h3>
+            <div id="train-container"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Hassan District Information Portal.</p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hassan District Map - Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="logo">HASSAN DISTRICT</a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('taluks') }}">Taluks</a></li>
+                <li><a href="{{ url_for('tourist') }}">Tourism</a></li>
+                <li><a href="{{ url_for('transport') }}">Transport</a></li>
+                <li><a href="{{ url_for('culture') }}">Culture</a></li>
+                <li><a href="{{ url_for('register') }}">Registration</a></li>
+                <li><a href="{{ url_for('map_page') }}" class="active">Map</a></li>
+                <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section>
+            <div class="section-title">
+                <h1>District Geography</h1>
+                <p>Locate major landmarks and administrative offices in Hassan.</p>
+                <div class="underline"></div>
+            </div>
+            <div class="filter-container">
+                <label for="map-taluk-select" style="margin-right: 1rem; font-weight: bold;">Select Taluk:</label>
+                <select id="map-taluk-select" style="padding: 0.5rem; border-radius: 5px;">
+                    <option value="Hassan District, Karnataka">All District</option>
+                    <option value="Hassan, Karnataka">Hassan</option>
+                    <option value="Belur, Karnataka">Belur</option>
+                    <option value="Halebidu, Karnataka">Halebidu</option>
+                    <option value="Shravanabelagola, Karnataka">Shravanabelagola</option>
+                    <option value="Sakaleshpur, Karnataka">Sakaleshpur</option>
+                    <option value="Arasikere, Karnataka">Arasikere</option>
+                    <option value="Channarayapatna, Karnataka">Channarayapatna</option>
+                    <option value="Holenarasipura, Karnataka">Holenarasipura</option>
+                    <option value="Arakalagudu, Karnataka">Arakalagudu</option>
+                    <option value="Alur, Karnataka">Alur</option>
+                </select>
+            </div>
+
+            <div style="border-radius: 20px; overflow: hidden; height: 600px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                <iframe id="map-frame" title="Hassan District Map"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124445.65961819717!2d76.01569424340578!3d13.003154199516625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba54637681c5d0f%3A0x7d6c59600100d0!2sHassan%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+
+            <br>
+            <div class="card">
+                <h3>Travel Directions</h3>
+                <p>Hassan is located on the NH75 (Bengaluru-Mangaluru Highway). It is approximately 180 km from
+                    Bengaluru and 170 km from Mangaluru. Rail connectivity is excellent from both major cities.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Hassan District Information Portal.</p>
+    </footer>
+
+</body>
+
+</html>
